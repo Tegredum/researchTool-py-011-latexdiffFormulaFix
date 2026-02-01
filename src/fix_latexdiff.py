@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# author: claude-sonnet-4-5-20250929
+# author: claude-sonnet-4-5-20250929, Trae CN
 # python version: 3.10.16
 """
 LaTeX Diff Formula Fixer
@@ -249,10 +249,43 @@ def process_latex_file(input_file: str, output_file: str = None):
 
 def main():
 	if len(sys.argv) < 2:
-		print("用法: python fix_latexdiff.py <输入文件> [输出文件]")
-		print("如果不指定输出文件，将覆盖输入文件")
-		sys.exit(1)
-	
+		# 从标准输入读取内容
+		print("Reading content from standard input...")
+		content = sys.stdin.read()
+		
+		# 处理内容
+		math_envs = extract_math_environments(content)
+		
+		# 从后往前处理，避免位置偏移
+		math_envs.reverse()
+		
+		fixed_count = 0
+		for start_pos, end_pos, start_delim, end_delim in math_envs:
+			original_formula = content[start_pos:end_pos]
+			
+			# 提取数学内容（去掉定界符）
+			inner_start = start_pos + len(start_delim)
+			inner_end = end_pos - len(end_delim)
+			inner_content = content[inner_start:inner_end]
+			
+			# 修复公式
+			fixed_content = fix_math_formula(inner_content)
+			
+			if fixed_content != inner_content:
+				# 替换内容
+				new_formula = start_delim + fixed_content + end_delim
+				content = content[:start_pos] + new_formula + content[end_pos:]
+				fixed_count += 1
+				print(f"修复公式 (位置 {start_pos}-{end_pos}):")
+				print(f"  原始: {original_formula[:100]}...")
+				print(f"  修复: {new_formula[:100]}...")
+				print()
+		
+		# 输出处理后的内容到标准输出
+		sys.stdout.write(content)
+		print(f"处理完成！共修复 {fixed_count} 个公式。")
+		sys.exit(0)
+
 	input_file = sys.argv[1]
 	output_file = sys.argv[2] if len(sys.argv) > 2 else None
 	

@@ -9,13 +9,26 @@
   "categories": [
     "Other"
   ],
-  "activationEvents": [],
+  "activationEvents": [
+    "onCommand:researchTool-011-python-latexdiffFormulaFix.fixLatexdiffFormula"
+  ],
   "main": "./out/extension.js",
   "contributes": {
     "commands": [
       {
         "command": "researchTool-011-python-latexdiffFormulaFix.helloWorld",
         "title": "Hello World"
+      },
+      {
+        "command": "researchTool-011-python-latexdiffFormulaFix.fixLatexdiffFormula",
+        "title": "Fix Latexdiff Formula"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "researchTool-011-python-latexdiffFormulaFix.fixLatexdiffFormula",
+        "key": "ctrl+shift+f",
+        "when": "editorTextFocus"
       }
     ]
   },
