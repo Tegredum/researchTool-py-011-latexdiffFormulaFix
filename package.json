@@ -4,7 +4,7 @@
   "description": "用于修复 latexdiff 生成的 .tex 文件中的公式中左右括号被错误分隔的语法错误",
   "version": "0.0.1",
   "engines": {
-    "vscode": "^1.108.0"
+    "vscode": "^1.107.0"
   },
   "categories": [
     "Other"
